@@ -1,9 +1,29 @@
-# API REST para Gestión de Productos - Programación III
+
+# 📦 API REST para Gestión de Productos
+
+[![Java](https://img.shields.io/badge/Java-17-blue.svg?style=for-the-badge&logo=java&logoColor=white)](https://www.oracle.com/java/technologies/javase/jdk17-archive-downloads.html)
+[![Spring Boot](https://img.shields.io/badge/Spring_Boot-3.x-green.svg?style=for-the-badge&logo=spring&logoColor=white)](https://spring.io/projects/spring-boot)
+[![Swagger](https://img.shields.io/badge/Swagger-OpenAPI-85EA2D.svg?style=for-the-badge&logo=swagger&logoColor=black)](https://swagger.io/)
+[![H2 Database](https://img.shields.io/badge/H2_Database-En_Memoria-red.svg?style=for-the-badge&logo=h2&logoColor=white)](https://www.h2database.com/html/main.html)
+
+---
 
 Este proyecto es el Trabajo Práctico (TP) de la materia **Programación III**, dictada en la Tecnicatura Universitaria en Programación de la UTN.
 
-* **Nombre:** Gustavo Santino Giovannini
+* **Autor:** Gustavo Santino Giovannini
 * **Legajo:** 49053
+
+---
+
+## 📋 Tabla de Contenidos
+
+1. [Descripción del proyecto](#-descripción-del-proyecto)
+2. [Arquitectura y Características](#-arquitectura-y-características)
+3. [Tecnologías utilizadas](#-tecnologías-utilizadas)
+4. [Instrucciones para clonar y ejecutar](#-instrucciones-para-clonar-y-ejecutar)
+5. [URLs de Acceso](#-urls-de-acceso)
+6. [Tabla de Endpoints](#-tabla-de-endpoints)
+7. [Licencia](#-licencia)
 
 ---
 
@@ -11,9 +31,28 @@ Este proyecto es el Trabajo Práctico (TP) de la materia **Programación III**, 
 
 El objetivo de este trabajo es desarrollar una **API REST completa para la gestión de productos** de un sistema de e-commerce básico.
 
-La API permite realizar operaciones CRUD (Crear, Leer, Actualizar y Eliminar) sobre la entidad `Producto`, aplicando una arquitectura profesional en capas (Controller, Service, Repository), implementando validaciones de datos (Bean Validation), un manejo de excepciones global (`@ControllerAdvice`) y persistencia de datos utilizando Spring Data JPA.
+La API permite realizar operaciones CRUD (Crear, Leer, Actualizar y Eliminar) sobre la entidad `Producto`, aplicando una arquitectura profesional, validaciones de datos y persistencia.
 
-Finalmente, la API se encuentra documentada interactivamente con **Swagger (OpenAPI)**.
+### 👁️ Vista Previa de la Documentación (Swagger UI)
+
+Explora y prueba la API interactivamente desde el navegador.
+
+![Captura de Swagger UI](https://i.imgur.com/EjR3WnQ.gif)
+
+---
+
+## 🏗️ Arquitectura y Características
+
+Este proyecto implementa una arquitectura en capas limpia para una clara separación de responsabilidades:
+
+![Diagrama de Arquitectura en Capas](https://i.imgur.com/C0wR4mY.png)
+
+* **Controllers:** Capa de presentación (API) que maneja las peticiones HTTP y respuestas.
+* **Services:** Capa de negocio donde reside toda la lógica principal de la aplicación.
+* **Repositories:** Capa de acceso a datos, utilizando **Spring Data JPA** para interactuar con la base de datos.
+* **DTOs (Data Transfer Objects):** Se utilizan DTOs para la comunicación entre el cliente y la API, implementando **Bean Validation** para asegurar la integridad de los datos de entrada.
+* **Manejo de Excepciones Global:** Se utiliza `@ControllerAdvice` para centralizar y gestionar las excepciones de la aplicación, devolviendo respuestas de error claras y consistentes.
+* **Documentación de API:** La API se encuentra documentada interactivamente con **Springdoc (Swagger/OpenAPI)**.
 
 ---
 
@@ -37,7 +76,7 @@ Sigue estos pasos para levantar el proyecto localmente.
 
 1.  **Clonar el repositorio:**
     ```sh
-    git clone [URL-DE-TU-REPOSITORIO-GITHUB]
+    git clone [https://github.com/tu-usuario/tu-repositorio.git](https://github.com/tu-usuario/tu-repositorio.git)
     ```
 
 2.  **Navegar al directorio del proyecto:**
@@ -69,6 +108,8 @@ Una vez que la aplicación esté en ejecución, puedes acceder a:
 * **Consola H2 (Base de Datos):** `http://localhost:8080/h2-console`
     * **Importante:** Para conectar, asegúrate de usar la siguiente URL en el campo "JDBC URL":
     * `jdbc:h2:mem:testdb`
+    
+    ![Captura de la Consola H2](https://i.imgur.com/D4sT0xN.png)
 
 ---
 
@@ -85,35 +126,3 @@ La API expone los siguientes endpoints para la gestión de productos:
 | `PUT` | `/api/productos/{id}` | Actualiza un producto completo por su ID. |
 | `PATCH`| `/api/productos/{id}/stock` | Actualiza únicamente el stock de un producto. |
 | `DELETE`| `/api/productos/{id}` | Elimina un producto por su ID. |
-
----
-
-## 📸 Pruebas y Evidencia (Capturas de Pantalla)
-
-A continuación, se adjuntan las capturas de pantalla requeridas por la consigna, demostrando el correcto funcionamiento de la API.
-
-### 1. Documentación Completa en Swagger UI
-*(Aquí pega tu captura de pantalla de la página principal de Swagger UI donde se ven todos los endpoints)*
-`[IMAGEN-SWAGGER-UI.png]`
-
-### 2. Prueba Exitosa de POST (Creando Producto)
-*(Aquí pega tu captura de Swagger mostrando una ejecución de POST con respuesta 201)*
-`[IMAGEN-POST-201.png]`
-
-### 3. Prueba de GET (Listando Productos)
-*(Aquí pega tu captura de Swagger mostrando la ejecución del GET general)*
-`[IMAGEN-GET-LISTADO.png]`
-
-### 4. Prueba de Error 404 (Producto No Encontrado)
-*(Aquí pega tu captura de Swagger intentando buscar un ID que no existe)*
-`[IMAGEN-GET-404.png]`
-
-### 5. Prueba de Error 400 (Validación)
-*(Aquí pega tu captura de Swagger intentando crear un producto con datos inválidos, ej: precio negativo)*
-`[IMAGEN-POST-400.png]`
-
-### 6. Consola H2 con Datos Persistidos
-*(Aquí pega tu captura de la consola H2 después de un `SELECT * FROM PRODUCTO`)*
-`[IMAGEN-H2-DATOS.png]`
-
----
